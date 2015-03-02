@@ -28,8 +28,17 @@ with a minimum value of 0.
 
 ====Jacobian====
 ::<math>
-\begin{align}
-   \frac{\partial \varepsilon}{\partial a_m} &= \sum_n^N \sum_i^I \delta_{nm} \frac{1}{a_n}                                        = \sum_i^I \frac{1}{a_m} = \frac{I}{a_m} 
-\end{align}
+   \frac{\partial \varepsilon}{\partial a_m} = -\sum_n^N \sum_i^I \delta_{nm} \frac{1}{a_n}                                          = -\frac{I}{a_m}
 </math>
 
+::<math>
+   \frac{\partial \varepsilon}{\partial \mu_m} = -\sum_n^N \sum_i^I \frac{\partial}{\partial \mu_m} \ln(f(x^n_i - \mu_n)) 
+</math>
+
+::<math>
+   = -\sum_n^N \sum_i^I \frac{1}{f(x^n_i - \mu_n)} \frac{\partial f(x^n_i - \mu_n)}{\partial \mu_m} 
+</math>
+
+::<math>
+   = -\sum_i^I \frac{-f'(x^n_i - \mu_m)}{f(x^n_i - \mu_m)} 
+</math>
