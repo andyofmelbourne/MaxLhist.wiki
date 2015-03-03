@@ -27,6 +27,12 @@ Our log likelihood error is:
 with a minimum value of 0. 
 
 ====Jacobian====
+Unfortunately we need to keep f normalised (otherwise we could simple increase f everywhere to improve our metric). I think the best basis in which to express a normalised function is in terms of the discrete cosine transform:
+::<math>
+   f_j = ...
+</math>
+
+
 ::<math>
    \frac{\partial \varepsilon}{\partial \mu_m} =  \sum_i^I \frac{f'(x^m_i - \mu_m)}{f(x^m_i - \mu_m)} 
 </math>
