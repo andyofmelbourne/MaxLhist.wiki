@@ -28,27 +28,11 @@ with a minimum value of 0.
 
 ====Jacobian====
 ::<math>
-   \frac{\partial \varepsilon}{\partial \mu_m} = -\sum_n^N \sum_i^I \frac{\partial}{\partial \mu_m} \ln(f(x^n_i - \mu_n)) 
+   \frac{\partial \varepsilon}{\partial \mu_m} =  \sum_i^I \frac{f'(x^m_i - \mu_m)}{f(x^m_i - \mu_m)} 
 </math>
 
 ::<math>
-   = -\sum_n^N \sum_i^I \frac{1}{f(x^n_i - \mu_n)} \frac{\partial f(x^n_i - \mu_n)}{\partial \mu_m} 
-</math>
-
-::<math>
-   = -\sum_i^I \frac{-f'(x^m_i - \mu_m)}{f(x^m_i - \mu_m)} 
-</math>
-
-::<math>
-   \frac{\partial \varepsilon}{\partial f_j} = -\sum_n^N \sum_i^I \frac{\partial}{\partial f_j} \ln(f(x^n_i - \mu_n)) \qquad \text{, } f_j \equiv f(j)
-</math>
-
-::<math>
-   = -\sum_n^N \sum_i^I \frac{1}{f(x^n_i - \mu_n)} \frac{\partial f(x^n_i - \mu_n)}{\partial f_j} 
-</math>
-
-::<math>
-   = -\sum_n^N \sum_i^I \frac{\delta_{j - (x^n_i - \mu_n)}}{f(x^n_i - \mu_n)} 
+   \frac{\partial \varepsilon}{\partial f_j} = -\sum_n^N \sum_i^I \frac{\delta_{j - (x^n_i - \mu_n)}}{f(x^n_i - \mu_n)} 
 </math>
 
 ====Hessian====
