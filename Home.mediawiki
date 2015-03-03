@@ -1,36 +1,32 @@
 ===Maximum Likelihood for a single random variable ===
 Thought experiment:
 * we have a single discrete random variable x with a distribution f(x)
-* x is measured I times but with an offset and a scaling a * f(x - mu)
-* This is repeated N times with N different offsets and scalings
+* x is measured I times but with an offset f(x - mu)
+* This is repeated N times with N different offsets
 
 The probability of measuring our sequence of values <math> x^n_i </math> is:
 ::<math>
 \begin{align}
-   Pr(x^n_i; f) &= \Pi_n^N \Pi_i^I a_n f(x^n_i - \mu_n) 
+   Pr(x^n_i; f) &= \Pi_n^N \Pi_i^I f(x^n_i - \mu_n) 
 \end{align}
 </math>
 
 The log likelihood is:
 ::<math>
 \begin{align}
-   \ln(Pr(x^n_i; f)) &= \sum_n^N \sum_i^I \ln(a_n) + \sum_n^N \sum_i^I \ln(f(x^n_i - \mu_n))
+   \ln(Pr(x^n_i; f)) &= \sum_n^N \sum_i^I \ln(f(x^n_i - \mu_n))
 \end{align}
 </math>
 
 Our log likelihood error is:
 ::<math>
 \begin{align}
-   \varepsilon(a_n, \mu_n, f_i) &= -\ln(Pr(x^n_i; f)) 
+   \varepsilon(\mu_n, f_i) &= -\ln(Pr(x^n_i; f)) 
 \end{align}
 </math>
 with a minimum value of 0. 
 
 ====Jacobian====
-::<math>
-   \frac{\partial \varepsilon}{\partial a_m} = -\sum_n^N \sum_i^I \delta_{nm} \frac{1}{a_n}                                          = -\frac{I}{a_m}
-</math>
-
 ::<math>
    \frac{\partial \varepsilon}{\partial \mu_m} = -\sum_n^N \sum_i^I \frac{\partial}{\partial \mu_m} \ln(f(x^n_i - \mu_n)) 
 </math>
@@ -42,3 +38,16 @@ with a minimum value of 0.
 ::<math>
    = -\sum_i^I \frac{-f'(x^n_i - \mu_m)}{f(x^n_i - \mu_m)} 
 </math>
+
+::<math>
+   \frac{\partial \varepsilon}{\partial f_j} = -\sum_n^N \sum_i^I \frac{\partial}{\partial f_j} \ln(f(x^n_i - \mu_n)) \qquad \text{, } f_j \equiv f(j)
+</math>
+
+::<math>
+   = -\sum_n^N \sum_i^I \frac{1}{f(x^n_i - \mu_n)} \frac{\partial f(x^n_i - \mu_n)}{\partial f_j} 
+</math>
+
+::<math>
+   = -\sum_n^N \sum_i^I \frac{\delta_{j - (x^n_i - \mu_n)}}{f(x^n_i - \mu_n)} 
+</math>
+
