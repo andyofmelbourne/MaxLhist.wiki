@@ -36,7 +36,7 @@ with a minimum value of 0.
 </math>
 
 ::<math>
-   = -\sum_i^I \frac{-f'(x^n_i - \mu_m)}{f(x^n_i - \mu_m)} 
+   = -\sum_i^I \frac{-f'(x^m_i - \mu_m)}{f(x^m_i - \mu_m)} 
 </math>
 
 ::<math>
@@ -51,3 +51,15 @@ with a minimum value of 0.
    = -\sum_n^N \sum_i^I \frac{\delta_{j - (x^n_i - \mu_n)}}{f(x^n_i - \mu_n)} 
 </math>
 
+====Hessian====
+::<math>
+   \frac{\partial \varepsilon^2}{\partial \mu_m \partial \mu_l} = -\delta_{lm}\sum_i^I \left[ \frac{f^{' '}(x^m_i - \mu_m)}{f(x^m_i - \mu_m)} - \frac{f'(x^m_i - \mu_m)^2}{f(x^m_i - \mu_m)^2} \right] 
+</math>
+
+::<math>
+   \frac{\partial \varepsilon^2}{\partial \mu_m \partial f_j} = -\sum_i^I \delta_{j - (x^m_i - \mu_m)} \frac{f'(x^m_i - \mu_m)}{f(x^n_i - \mu_n)^2}
+</math>
+
+::<math>
+   \frac{\partial \varepsilon^2}{\partial f_j \partial f_k} = \sum_i^I \sum_n^N \delta_{j - (x^m_i - \mu_m)}\delta_{k - (x^m_i - \mu_m)} \frac{1}{f(x^n_i - \mu_n)^2}
+</math>
