@@ -1,27 +1,28 @@
 ===Maximum Likelihood for a single random variable ===
 Thought experiment:
 * we have a single discrete random variable x with a distribution f(x)
-* x is measured I times but with an offset f(x - mu)
-* This is repeated N times with N different offsets
+* x is measured N times but with an offset f(x - mu)
+* This is repeated M times with M different offsets
+* h_mi is the histogram of x_m, the values of x on the m'th pixel,  for x_m = i in 0 --> I-1
 
-The probability of measuring our sequence of values <math> x^n_i </math> is:
+The probability of measuring our sequence of values <math> x^m_n </math> is:
 ::<math>
 \begin{align}
-   Pr(x^n_i; f) &= \Pi_n^N \Pi_i^I f(x^n_i - \mu_n) 
+   Pr(x^m_n; f) &= \Pi_m^M \Pi_n^N f(x^m_n - \mu_m) = \Pi_m^M \Pi_i^I f(i - \mu_m)^{h^m_i}
 \end{align}
 </math>
 
 The log likelihood is:
 ::<math>
 \begin{align}
-   \ln(Pr(x^n_i; f)) &= \sum_n^N \sum_i^I \ln(f(x^n_i - \mu_n))
+   \ln(Pr(x^m_n; f)) &= \sum_m^M \sum_i^I h^m_i \ln(f(i - \mu_m))
 \end{align}
 </math>
 
 Our log likelihood error is:
 ::<math>
 \begin{align}
-   \varepsilon(\mu_n, f_i) &= -\ln(Pr(x^n_i; f)) 
+   \varepsilon(\mu_n, f_i) &= -\sum_m^M \sum_i^I h^m_i \ln(f(i - \mu_m))
 \end{align}
 </math>
 with a minimum value of 0. 
@@ -29,8 +30,9 @@ with a minimum value of 0.
 ====Jacobian====
 Unfortunately we need to keep f normalised (otherwise we could simple increase f everywhere to improve our metric). I think the best basis in which to express a normalised function is in terms of the discrete cosine transform:
 ::<math>
-   f_j = ...
+   f_i = \frac{1}{I} + 2 \sum_{k=1}^{I-1} \hat{f}_k \times \cos(\pi (i + \frac{1}{2}) \frac{k}{I})
 </math>
+This is a DCT-III http://en.wikipedia.org/wiki/Discrete_cosine_transform.
 
 
 ::<math>
