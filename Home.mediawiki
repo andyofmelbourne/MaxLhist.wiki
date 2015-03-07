@@ -30,13 +30,20 @@ with a minimum value of 0.
 ====Jacobian====
 Unfortunately we need to keep f normalised (otherwise we could simple increase f everywhere to improve our metric). I think the best basis in which to express a normalised function is in terms of the discrete cosine transform:
 ::<math>
-   f_i = \frac{1}{I} + 2 \sum_{k=1}^{I-1} \hat{f}_k \times \cos(\pi (i + \frac{1}{2}) \frac{k}{I})
+   f_i = \frac{1}{I-1}\left( \frac{1}{I} + (-1)^i \hat{f}_{I-1}\right) + \frac{2}{I-1} \sum_{k=1}^{I-2} \hat{f}_k \times \cos(\frac{\pi}{I-1} ik)
 </math>
-This is a DCT-III http://en.wikipedia.org/wiki/Discrete_cosine_transform.
+
+and 
+
+::<math>
+   \hat{f}_k = \sum_{i=1}^{I-2} f_i \times \cos(\frac{\pi}{I-1} ik)
+</math>
+where I demand that <math> f_0 = f_{I-1} = 0 </math>.
+This is a DCT-I http://en.wikipedia.org/wiki/Discrete_cosine_transform transform. 
 
 
 ::<math>
-   \frac{\partial \varepsilon}{\partial \mu_m} =  \sum_i^I \frac{f'(x^m_i - \mu_m)}{f(x^m_i - \mu_m)} 
+   \frac{\partial \varepsilon}{\partial \mu_m} =  \sum_i^I h^m_i \frac{f'(i - \mu_m)}{f(i - \mu_m)} 
 </math>
 
 ::<math>
