@@ -52,8 +52,10 @@ This is a DCT-I http://en.wikipedia.org/wiki/Discrete_cosine_transform transform
 </math>
 
 ::<math>
+\begin{align}
    \frac{\partial f_{i-\mu_m}}{\partial \hat{f}_j} = \frac{\partial}{\partial \hat{f}_j} [\frac{1}{I-1}\left( \frac{1}{I} + (-1)^{i-\mu_m} \hat{f}_{I-1}\right) + \frac{2}{I-1} \sum_{k=1}^{I-2} \hat{f}_k \times \cos(\frac{\pi}{I-1} (i-\mu_m)k)  ]
-</math>
+\end{align}
+\,</math>
 
 ====Hessian====
 ::<math>
