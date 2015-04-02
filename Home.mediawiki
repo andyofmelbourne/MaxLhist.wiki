@@ -32,7 +32,7 @@ We could demand that the <math>\mu</math>'s are integer, so that shifting <math>
 Another issue is that adding a constant to the mu's also corresponds to an overall shift in the probability distributions: mu + c <---> f(i - c). We can remove this redundancy by demanding that the sum of the mu's is equal to 0. This can be automatically satisfied if express the independent variables in Fourier space. Moving to Fourier space we have:
 
 ::<math> 
-\mu_m = \sum_{l=0}^{M-1} \hat{\mu}_l e^{-2\pi i \frac{m l}{M}}
+\mu_m = \frac{1}{M} \sum_{l=0}^{M-1} \hat{\mu}_l e^{-2\pi i \frac{m l}{M}}
 \,</math>
 
 Since mu is real the reciprocal space representation has Hermitian symmetry. To clear thing up lets define the discrete index <math> l_f </math> which maps l to the Fourier frequency:
