@@ -27,45 +27,20 @@ Our log likelihood error is:
 </math>
 with a minimum value of 0. 
 
+We could demand that the <math>\mu</math>'s are integer, so that shifting <math>f(i)</math> is well defined. But this leads to problems in the minimization, since most refinement algorithms like a continuous set of variables and a continuous error function. Also we would expect that the shift of the distribution (or "dark value") at a pixel may not be an integer multiple of counts. 
 
-Unfortunately we need to keep f normalised (otherwise we could simple increase f everywhere to improve our metric). I think the best basis in which to express a normalised function is in terms of the discrete cosine transform:
-::<math>
-   f_i = \frac{1}{I-1}\left( \frac{1}{I} + (-1)^i \hat{f}_{I-1}\right) + \frac{2}{I-1} \sum_{k=1}^{I-2} \hat{f}_k \times \cos(\frac{\pi}{I-1} ik)
-</math>
+Another issue is that adding a constant to the mu's also corresponds to an overall shift in the probability distributions: mu + c <---> f(i - c). We can remove this redundancy by demanding that the sum of the mu's is equal to 0. This can be automatically satisfied if express the independent variables in Fourier space. Moving to Fourier space we have:
 
-and 
-
-::<math>
-   \hat{f}_k = \sum_{i=1}^{I-2} f_i \times \cos(\frac{\pi}{I-1} ik)
-</math>
-where I demand that <math> f_0 = f_{I-1} = 0 </math>.
-This is a DCT-I http://en.wikipedia.org/wiki/Discrete_cosine_transform transform. So our variables are now <math> \hat{f}_k </math> for k = 1, 2, ..., I-1 where <math> \hat{f}_0 = 1 / I </math>.
-
-====Jacobian====
-
-::<math>
-   \frac{\partial \varepsilon}{\partial \mu_m} =  \sum_i^I h^m_i \frac{f'(i - \mu_m)}{f(i - \mu_m)} 
-</math>
-
-::<math>
-   \frac{\partial \varepsilon}{\partial \hat{f}_j} = -\sum_m^M \sum_i^I h^m_i \frac{1}{f_{i-\mu_m}} \frac{\partial f_{i-\mu_m}}{\partial \hat{f}_j} \text{ for j = 1, 2, ..., I-1}
-</math>
-
-::<math>
-\begin{align}
-   \frac{\partial f_{i-\mu_m}}{\partial \hat{f}_j} = \frac{\partial}{\partial \hat{f}_j} [\frac{1}{I-1}\left( \frac{1}{I} + (-1)^{i-\mu_m} \hat{f}_{I-1}\right) + \frac{2}{I-1} \sum_{k=1}^{I-2} \hat{f}_k \times \cos(\frac{\pi}{I-1} (i-\mu_m)k)  ]
-\end{align}
+::<math> 
+\mu_m = \sum_{l=0}^{M-1} \hat{\mu}_l e^{-2\pi i \frac{m l}{M}}
 \,</math>
 
-====Hessian====
-::<math>
-   \frac{\partial \varepsilon^2}{\partial \mu_m \partial \mu_l} = -\delta_{lm}\sum_i^I \left[ \frac{f^{' '}(x^m_i - \mu_m)}{f(x^m_i - \mu_m)} - \frac{f'(x^m_i - \mu_m)^2}{f(x^m_i - \mu_m)^2} \right] 
-</math>
+Since mu is real the reciprocal space representation has Hermitian symmetry. To clear thing up lets define the discrete index <math> l_f </math> which maps l to the Fourier frequency:
 
-::<math>
-   \frac{\partial \varepsilon^2}{\partial \mu_m \partial f_j} = -\sum_i^I \delta_{j - (x^m_i - \mu_m)} \frac{f'(x^m_i - \mu_m)}{f(x^n_i - \mu_n)^2}
-</math>
 
-::<math>
-   \frac{\partial \varepsilon^2}{\partial f_j \partial f_k} = \sum_i^I \sum_n^N \delta_{j - (x^m_i - \mu_m)}\delta_{k - (x^m_i - \mu_m)} \frac{1}{f(x^n_i - \mu_n)^2}
-</math>
+<code>
+l   0  1  2  3  4  5  6  7    range(M)
+
+lf  0  1  2  3  4 -3 -2 -1    np.fft.fftfreq(M, d=1/float(M))
+</code>
+
