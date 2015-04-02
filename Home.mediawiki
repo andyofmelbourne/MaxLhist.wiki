@@ -32,14 +32,14 @@ We could demand that the <math>\mu</math>'s are integer, so that shifting <math>
 Another issue is that adding a constant to the mu's also corresponds to an overall shift in the probability distributions: mu + c <---> f(i - c). We can remove this redundancy by demanding that the sum of the mu's is equal to 0. This can be automatically satisfied if express the independent variables in Fourier space. Moving to Fourier space we have:
 
 ::<math> 
-\mu_m = \frac{1}{M} \sum_{l=0}^{M-1} \hat{\mu}_l e^{-2\pi i \frac{m l}{M}}
+\mu_m = \frac{1}{M} \sum_{l=0}^{M-1} \hat{\mu}_l e^{2\pi i \frac{m l}{M}}
 \,</math>
 
 Since mu is real the reciprocal space representation has Hermitian symmetry. To clear thing up lets define the discrete index <math> l_f </math> which maps l to the Fourier frequency:
 
  l   0  1  2  3  4  5  6  7    range(M)
- lf  0  1  2  3  4 -3 -2 -1    np.fft.fftfreq(M, d=1/float(M))
- wf (0  1  2  3  4 -3 -2 -1)/M np.fft.fftfreq(M)
+ fl  0  1  2  3  4 -3 -2 -1    np.fft.fftfreq(M, d=1/float(M))
+ wl (0  1  2  3  4 -3 -2 -1)/M np.fft.fftfreq(M)
 
 So now our variables are 
 ::<math> 
@@ -50,5 +50,57 @@ So now our variables are
 \end{align}
 \,</math>
 
- def make_f_real(fhats, f0 = 0.0):
-    asdfasdfsadf
+<pre>
+def make_f_real(fhats, f_norm = 0.0):
+    """
+    Compute the real space representation of f given that 
+    f is real and that sum_i f_i = f_norm. The fhats are 
+    the complex Fourier space values of f from 1 to 
+    N // 2 + 1 where N is the size of the real space array.
+    
+    Parameters
+    ----------
+    fhats : 1d complex array
+        Fourier space values of f.
+    f_norm : float, optional
+        Sum of the real space function.
+              
+    Returns
+    -------
+    f : 1d float array
+        the realspace representation of fhats given f_norm.
+    """
+    fh = np.concatenate( ([f_norm], fhats) )
+    f  = np.fft.irfft(fh)
+    return f
+</pre>
+
+
+The probability function f must also be normalized, but to 1. So it to, should expressed in Fourier space. Now we must define how the shift will happen. Using the Fourier shift theorem we have:
+
+::<math> 
+f_{i - \mu_m} = \frac{1}{I} \sum_{j=0}^{I-1} (\hat{f}_j e^{-2\pi i \mu_m w_j}) e^{2\pi i i w_j}
+\,</math>
+
+<pre>
+def shift_f_real(f, shift):
+    """
+    Apply the Fourier shift algorithm to f by shift pixels.
+    
+    Parameters
+    ----------
+    f : float array
+        Real space values of f.
+    shift : float
+        The value in pixels of the shift amount.
+            
+    Returns
+    -------
+    f_shift : 1d float array
+        the realspace representation of fhats given f_norm.
+    """
+    fh      = np.fft.rfft(f)
+    ramp    = np.exp(-2.0J * np.pi * shift * np.arange(float(fh.shape[0])) / float(f.shape[0]))
+    f_shift = np.fft.irfft(fh * ramp)
+    return f_shift
+</pre>
