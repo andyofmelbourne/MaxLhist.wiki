@@ -37,10 +37,18 @@ Another issue is that adding a constant to the mu's also corresponds to an overa
 
 Since mu is real the reciprocal space representation has Hermitian symmetry. To clear thing up lets define the discrete index <math> l_f </math> which maps l to the Fourier frequency:
 
+ l   0  1  2  3  4  5  6  7    range(M)
+ lf  0  1  2  3  4 -3 -2 -1    np.fft.fftfreq(M, d=1/float(M))
+ wf (0  1  2  3  4 -3 -2 -1)/M np.fft.fftfreq(M)
 
-<code>
-l   0  1  2  3  4  5  6  7    range(M)
+So now our variables are 
+::<math> 
+\begin{align}
+   \hat{\mu}_l \text{  for } l &= 1, 2, 3 .. M/2 + 1 \text{  where}\\
+   \hat{\mu}_0 &= 0 \text{  and} \\
+   \hat{\mu}_{l_f} &= \hat{\mu}^*_{-l_f}
+\end{align}
+\,</math>
 
-lf  0  1  2  3  4 -3 -2 -1    np.fft.fftfreq(M, d=1/float(M))
-</code>
-
+ def make_f_real(fhats, f0 = 0.0):
+    asdfasdfsadf
